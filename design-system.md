@@ -151,4 +151,13 @@ O número 2027 formado pelas linhas do símbolo.
 
 ### 4.6 Imagens de composição das seções
 
-⚠️ A definir na construção (Agente 2), junto com a seção de cada uma: arquivo, posição, sombra e filtro.
+Definidas na construção (Agente 2). Fotos em `public/assets/fotos/` (WebP), prints de matérias em `public/assets/noticias/`.
+
+| Arquivo | Seção | Tratamento |
+|---|---|---|
+| `fotos/marcelo-hero.webp` | Hero (direita no desktop, entre logo e título no celular) | `mix-blend-mode: lighten` (o fundo preto some no degradê) + `photo-fade` (máscara para baixo e para o lado do texto). Sem moldura |
+| `fotos/marcelo-gelo.webp` | Trio do alcance (centro) e Bio | `grayscale`; na Bio, máscara para baixo |
+| `fotos/xadrez.webp` | Mecanismo | `lighten` + máscara radial |
+| `noticias/{metas,prosperidade,saude}-1..4.webp` | Números | recortes com giro de ±1,5–2,5° e sombra `0 18px 40px -14px rgba(0,0,0,.7)` |
+
+Vagas sem foto (trio do alcance) aparecem marcadas como pendência até a foto chegar.

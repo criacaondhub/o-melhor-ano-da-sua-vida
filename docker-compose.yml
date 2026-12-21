@@ -1,0 +1,32 @@
+version: "3.7"
+
+# Stack própria (omelhorano): o deploy destas páginas não mexe no site
+# principal. O Traefik manda para cá só as 5 URLs e os arquivos sob
+# /o-melhor-ano/; a regra é mais longa que a do site (Host puro), então tem
+# prioridade sobre ela. Sintaxe do Traefik v2 (o da VPS é o 2.11): Path com
+# várias rotas; no v3 seria PathRegexp. /api continua indo para a API do site principal.
+services:
+  omelhorano:
+    image: omelhorano:latest
+    build: .
+    networks:
+      - nddNet
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.omelhorano.rule=Host(`territoriodaforja.com.br`) && (Path(`/metas`, `/metas/`, `/prosperidade`, `/prosperidade/`, `/saude`, `/saude/`, `/obrigado`, `/obrigado/`, `/obrigado/painel`, `/obrigado/painel/`) || PathPrefix(`/o-melhor-ano/`))
+        - traefik.http.routers.omelhorano.entrypoints=websecure
+        - traefik.http.routers.omelhorano.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.omelhorano.service=omelhorano
+        - traefik.http.services.omelhorano.loadbalancer.server.port=80
+        - traefik.http.services.omelhorano.loadbalancer.passHostHeader=true
+
+networks:
+  nddNet:
+    name: nddNet
+    external: true
