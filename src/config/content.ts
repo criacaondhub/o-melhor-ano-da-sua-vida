@@ -6,8 +6,7 @@
      ^^texto^^   destaque na cor Dourado (contraste negativo, ex.: "atrapalhando")
      [[TEXTO]]   pendência: aparece marcada na página até receber o valor real
 
-   ⚠️ Pendências abertas: [[ALCANCE MENSAL]], [[CONTAGEM DE GELO]],
-   [[GRAVAÇÃO]] e o link do Grupo VIP (CONFIG.GRUPO_VIP_URL). */
+   ⚠️ Pendência aberta: o link do Grupo VIP (CONFIG.GRUPO_VIP_URL). */
 
 export const CONFIG = {
   /** Rotas da API (site principal, mesmo domínio). */
@@ -53,7 +52,7 @@ export const CTA = {
 
 export const ALCANCE = {
   titulo:
-    '[[ALCANCE MENSAL]] de pessoas impactadas todo mês com reflexões para repensar a forma de viver. ==Chegou a hora do melhor ano da sua vida.==',
+    '+2 milhões de pessoas impactadas todo mês com reflexões para repensar a forma de viver. ==Chegou a hora do melhor ano da sua vida.==',
 } as const
 
 export const BIO = {
@@ -62,7 +61,7 @@ export const BIO = {
   paragrafos: [
     'Minha experiência não é de sucesso ininterrupto. Fui atleta, programador, empreendedor, mas vivi o fechamento da minha empresa e uma separação no mesmo ano e precisei me reconstruir do zero.',
     '**Fui sócio e diretor de engenharia no Nubank, escrevi bestsellers e hoje tenho 2 milhões de seguidores. Esse sucesso veio depois das quedas, quando troquei a busca por motivação pela construção de estrutura.**',
-    'A banheira de gelo, que uso há [[CONTAGEM DE GELO]] dias seguidos, é o meu laboratório para responder a uma pergunta: **você consegue fazer o que é difícil quando não quer?** Quem supera o desconforto físico para de negociar com o desconforto da mudança.',
+    'A banheira de gelo, que uso há mais de 750 dias seguidos, é o meu laboratório para responder a uma pergunta: **você consegue fazer o que é difícil quando não quer?** Quem supera o desconforto físico para de negociar com o desconforto da mudança.',
   ],
   nome: 'Marcelo Toledo',
 } as const
@@ -74,11 +73,6 @@ const FAQ_PAGO = {
 const FAQ_INSCRICAO = {
   q: 'Por que preciso me inscrever se é gratuita?',
   a: 'O link da transmissão ao vivo e os materiais de apoio só serão enviados para quem se inscrever e entrar no **GRUPO VIP do WhatsApp**.',
-}
-const FAQ_GRAVACAO = {
-  q: 'Vai ter gravação?',
-  // Sugestão da copy, se for não: "Não. A imersão acontece uma vez, ao vivo, no dia 27 de janeiro."
-  a: '[[GRAVAÇÃO]]',
 }
 
 export const FOOTER = {
@@ -197,7 +191,7 @@ export const METAS: LandingContent = {
       'A diferença entre **perseguir uma meta e construir um padrão**, e por que só o segundo está sob o seu controle;',
       'Por que tentar mudar o comportamento **não funciona sem mudar a sua autoimagem** (quem você acredita ser);',
       'O que você **ganha ficando igual**, e por que isso pesa mais do que a meta;',
-      'O que **[[CONTAGEM DE GELO]] dias seguidos** de desconforto intencional ensinam sobre constância quando a motivação acaba.',
+      'O que **mais de 750 dias seguidos** de desconforto intencional ensinam sobre constância quando a motivação acaba.',
     ],
     citacao: '“Disciplina, confronto e desconforto têm o poder de mudar seus resultados em todas as áreas da sua vida.”',
   },
@@ -237,7 +231,6 @@ export const METAS: LandingContent = {
       q: 'Preciso preparar alguma coisa?',
       a: 'Traga a sua lista de metas para 2027, mesmo que ela ainda esteja só na cabeça. Durante a imersão, você vai olhar para ela de outro jeito.',
     },
-    FAQ_GRAVACAO,
   ],
 }
 
@@ -331,7 +324,6 @@ export const PROSPERIDADE: LandingContent = {
       q: 'É um curso de finanças ou de investimentos?',
       a: 'Não. Você não vai aprender a investir nem receber planilha. A imersão trata do que vem antes do dinheiro: os hábitos, a disciplina e a forma como você toma decisões.',
     },
-    FAQ_GRAVACAO,
   ],
 }
 
@@ -390,7 +382,7 @@ export const SAUDE: LandingContent = {
       'Por que **foco, disposição e constância** dependem de um corpo em ordem, e não só de força de vontade;',
       'Por que mudar a rotina **na força** não dura, e o que muda quando você muda **quem acredita ser**;',
       'Como **parar de negociar consigo mesmo** quando a motivação acaba;',
-      'O que **[[CONTAGEM DE GELO]] dias seguidos** de desconforto intencional ensinam sobre constância.',
+      'O que **mais de 750 dias seguidos** de desconforto intencional ensinam sobre constância.',
     ],
     citacao: '“Disciplina, confronto e desconforto têm o poder de mudar seus resultados em todas as áreas da sua vida.”',
   },
@@ -430,7 +422,6 @@ export const SAUDE: LandingContent = {
       q: 'Vai ter dieta ou treino?',
       a: 'Não. A imersão não é programa de emagrecimento e não substitui médico, nutricionista ou educador físico. Ela mostra por que o corpo é a base de todo o resto e o que precisa mudar em você para colocá-lo em ordem.',
     },
-    FAQ_GRAVACAO,
   ],
 }
 
