@@ -36,8 +36,25 @@
    anulando silenciosamente classes como py-, px-, mx-auto, gap-, etc. */
 
 @layer base {
+  /* Sem scroll-behavior: smooth: quem suaviza a rolagem é o Lenis (main.tsx),
+     e os dois juntos brigam. */
+
+  /* Superfícies do navegador na paleta da marca */
+  ::selection {
+    background-color: var(--color-menta);
+    color: var(--color-abismo);
+  }
   html {
-    scroll-behavior: smooth;
+    caret-color: var(--color-menta);
+    scrollbar-color: var(--color-esmeralda) var(--color-abismo);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-menta);
+    outline-offset: 3px;
+  }
+  strong,
+  b {
+    font-weight: 600;
   }
 }
 
@@ -119,4 +136,24 @@ body {
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
+}
+
+/* ── Foto que se dissolve no fundo: some para baixo (mobile) e também para a
+   direita, em direção ao texto (desktop), sem moldura nem retângulo (Agente 2, Imagens). ── */
+@utility photo-fade {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
+  @media (width >= 64rem) {
+    mask-image:
+      linear-gradient(to bottom, #000 60%, transparent 97%),
+      linear-gradient(to left, transparent 0%, #000 30%);
+    mask-composite: intersect;
+  }
+}
+
+/* ── Valor ainda não definido na copy ([[...]] no content.ts) ── */
+@utility pendente {
+  color: var(--color-dourado);
+  outline: 1px dashed var(--color-dourado);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
