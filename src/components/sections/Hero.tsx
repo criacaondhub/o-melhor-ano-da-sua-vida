@@ -12,7 +12,7 @@ function DataEvento({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        'flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-sans text-[12px] leading-none font-semibold tracking-[0.18em] text-marfim uppercase lg:justify-end',
+        'flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-sans text-[12px] leading-none font-semibold tracking-[0.18em] text-marfim uppercase lg:justify-start',
         className,
       )}
     >
@@ -58,8 +58,8 @@ export function Hero({ content }: Props) {
         className="absolute inset-x-0 bottom-0 -z-10 h-[30%] w-full object-cover object-bottom opacity-[0.18] [mask-image:linear-gradient(to_top,#000_10%,transparent)]"
       />
 
-      {/* Topo: logo e, no desktop, a data à direita. */}
-      <header className="container-site relative z-20 flex items-center justify-center pt-7 lg:justify-between lg:pt-9">
+      {/* Topo: logo e, no desktop, a data logo abaixo dele. */}
+      <header className="container-site relative z-20 flex flex-col items-center pt-7 lg:items-start lg:gap-5 lg:pt-9">
         <motion.img
           src={asset('assets/logo/logo-horizontal_negativa.svg')}
           alt="O Melhor Ano da Sua Vida"
@@ -75,8 +75,8 @@ export function Hero({ content }: Props) {
 
       <div className="container-site relative lg:static lg:grid lg:min-h-[calc(100svh-6rem)] lg:grid-cols-12 lg:items-center">
         {/* Foto: no mobile entre o logo e o título; no desktop na metade
-            direita, encostada no texto. O fundo preto dela some no degradê
-            (mix-blend lighten), então não há retângulo nem moldura. */}
+            direita, encostada no texto. A foto é recortada (fundo
+            transparente), então não há retângulo nem moldura. */}
         <div className="relative -mx-6 -mt-2 h-[min(52svh,460px)] md:-mx-10 lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:mx-0 lg:mt-0 lg:h-auto lg:w-[50%]">
           <motion.img
             src={asset(FOTOS.hero.src)}
@@ -84,7 +84,7 @@ export function Hero({ content }: Props) {
             width={FOTOS.hero.w}
             height={FOTOS.hero.h}
             fetchPriority="high"
-            className="photo-fade absolute inset-0 h-full w-full object-cover object-[50%_12%] mix-blend-lighten lg:object-[35%_bottom] xl:top-auto xl:h-[92%] xl:object-contain xl:object-left-bottom"
+            className="photo-fade absolute inset-x-0 bottom-0 h-[calc(100%-1.5rem)] w-full object-cover object-top lg:h-[92%] lg:object-contain lg:object-[30%_100%]"
             {...(reduce
               ? {}
               : {
@@ -96,10 +96,6 @@ export function Hero({ content }: Props) {
         </div>
 
         <div className="relative z-10 -mt-16 pb-16 text-center md:-mt-24 lg:col-span-6 lg:mt-0 lg:pt-6 lg:pb-24 lg:text-left">
-          <motion.div className="lg:hidden" {...rise(0.1, 10)}>
-            <DataEvento className="mb-6" />
-          </motion.div>
-
           <motion.h1
             className="mx-auto max-w-[36rem] font-display text-[clamp(2rem,1.3rem+2.4vw,3.1rem)] leading-[1.06] font-semibold tracking-[-0.025em] text-balance text-marfim lg:mx-0"
             {...rise(0.15, 28)}
@@ -108,13 +104,19 @@ export function Hero({ content }: Props) {
           </motion.h1>
 
           <motion.p
-            className="mx-auto mt-6 max-w-[32rem] text-[17px] leading-relaxed text-pretty text-marfim md:text-lg lg:mx-0"
+            className="mx-auto mt-6 max-w-[32rem] text-[17px] leading-relaxed text-balance text-marfim md:text-lg lg:mx-0"
             {...rise(0.3)}
           >
             <Rich text={hero.sub} strongClass="text-menta font-semibold" />
           </motion.p>
 
-          <motion.div className="mx-auto mt-9 max-w-[26rem] lg:mx-0" {...rise(0.42)}>
+          {/* Box translúcido (vidro): no celular leva a data e o formulário;
+              no desktop a data já está embaixo do logo. */}
+          <motion.div
+            className="mx-auto mt-9 max-w-[28rem] rounded-[28px] border border-marfim/15 bg-marfim/[0.06] p-5 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:p-6 lg:mx-0"
+            {...rise(0.42)}
+          >
+            <DataEvento className="mb-5 border-b border-marfim/12 pb-5 lg:hidden" />
             <LeadForm origem={origem} titulo={hero.formTitulo} />
           </motion.div>
         </div>

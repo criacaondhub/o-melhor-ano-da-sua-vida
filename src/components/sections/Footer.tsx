@@ -13,7 +13,7 @@ export function Footer() {
           loading="lazy"
           className="w-[140px]"
         />
-        <p className="max-w-[40rem] text-[13px] leading-relaxed text-pretty text-nevoa">
+        <p className="max-w-[40rem] text-[13px] leading-relaxed text-balance text-nevoa">
           {FOOTER.copyright} · {FOOTER.aviso}
         </p>
         <p className="text-[13px] text-nevoa">{FOOTER.creditos}</p>

@@ -33,7 +33,7 @@ export function Bio({ content }: { content: LandingContent }) {
           <div className="mx-auto mt-8 flex max-w-[38rem] flex-col gap-5 lg:mx-0">
             {paragrafos.map((p, i) => (
               <Reveal key={i} delay={0.04 * i}>
-                <p className="text-[17px] leading-relaxed text-pretty text-marfim">
+                <p className="text-[17px] leading-relaxed text-balance text-marfim">
                   <Rich text={p} strongClass="text-menta font-semibold" />
                 </p>
               </Reveal>

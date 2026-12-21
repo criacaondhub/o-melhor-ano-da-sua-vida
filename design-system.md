@@ -155,9 +155,9 @@ Definidas na construção (Agente 2). Fotos em `public/assets/fotos/` (WebP), pr
 
 | Arquivo | Seção | Tratamento |
 |---|---|---|
-| `fotos/marcelo-hero.webp` | Hero (direita no desktop, entre logo e título no celular) | `mix-blend-mode: lighten` (o fundo preto some no degradê) + `photo-fade` (máscara para baixo e para o lado do texto). Sem moldura |
-| `fotos/marcelo-gelo.webp` | Trio do alcance (centro) e Bio | `grayscale`; na Bio, máscara para baixo |
-| `fotos/xadrez.webp` | Mecanismo | `lighten` + máscara radial |
+| `fotos/marcelo-hero.webp` | Hero (direita no desktop, entre logo e título no celular) | recorte com fundo transparente (1283×1600) + `photo-fade` (máscara para baixo e para o lado do texto). Sem moldura nem mesclagem |
+| `fotos/marcelo-banheira.webp` | Trio do alcance (centro) e Bio | `grayscale`; na Bio, máscara para baixo |
+| `fotos/marcelo-camisa.webp`, `fotos/marcelo-sacos-gelo.webp` | Trio do alcance (esquerda e direita) | cor original |
+| `fotos/xadrez.webp` | Mecanismo | 1920×1080 já espelhada (transparente à direita), largura toda da seção no desktop, sobre fundo profundo (#020e0a), sem mesclagem |
 | `noticias/{metas,prosperidade,saude}-1..4.webp` | Números | recortes com giro de ±1,5–2,5° e sombra `0 18px 40px -14px rgba(0,0,0,.7)` |
 
-Vagas sem foto (trio do alcance) aparecem marcadas como pendência até a foto chegar.

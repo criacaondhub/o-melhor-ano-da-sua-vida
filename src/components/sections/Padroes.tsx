@@ -23,7 +23,7 @@ export function Padroes({ content }: { content: LandingContent }) {
                 <span className="grid size-10 shrink-0 place-items-center rounded-full border border-dourado/50 text-dourado">
                   <TbX aria-hidden className="size-5" />
                 </span>
-                <p className="max-w-[26rem] text-[17px] leading-relaxed text-pretty text-marfim md:pt-1.5 md:text-lg">{item}</p>
+                <p className="max-w-[26rem] text-[17px] leading-relaxed text-balance text-marfim md:pt-1.5 md:text-lg">{item}</p>
               </Reveal>
             </li>
           ))}

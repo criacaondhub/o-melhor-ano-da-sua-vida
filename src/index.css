@@ -5,6 +5,7 @@
 @theme {
   /* ── Paleta da marca (design-system.md §1.1) ── */
   --color-abismo: #03140f;
+  --color-profundo: #020e0a; /* um tom abaixo do abismo (fundo do xadrez) */
   --color-floresta: #023a2a;
   --color-esmeralda: #0b5a3f;
   --color-menta: #88ebbe;
@@ -55,6 +56,10 @@
   strong,
   b {
     font-weight: 600;
+  }
+  /* Quebras equilibradas em todo texto (pedido do cliente). */
+  h1, h2, h3, p, li, blockquote, figcaption, dd, label {
+    text-wrap: balance;
   }
 }
 

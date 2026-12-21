@@ -49,7 +49,7 @@ function LinhasDias({ grafico }: { grafico: Grafico }) {
           </div>
         ))}
       </div>
-      <figcaption className="mt-6 text-center text-[17px] text-pretty text-marfim md:text-left">{grafico.legenda}</figcaption>
+      <figcaption className="mt-6 text-center text-[17px] text-balance text-marfim md:text-left">{grafico.legenda}</figcaption>
     </figure>
   )
 }
@@ -89,7 +89,7 @@ export function Numeros({ content }: { content: LandingContent }) {
               <strong className="font-numeric text-[clamp(3.25rem,2.4rem+3.2vw,5rem)] leading-none font-light whitespace-nowrap tracking-[-0.03em] text-menta">
                 {stat.valor}
               </strong>
-              <span className="mt-4 max-w-[19rem] text-[17px] leading-relaxed text-pretty text-marfim">{stat.texto}</span>
+              <span className="mt-4 max-w-[19rem] text-[17px] leading-relaxed text-balance text-marfim">{stat.texto}</span>
             </Reveal>
           ))}
         </div>

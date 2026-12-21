@@ -14,7 +14,7 @@ function Slot({ slot, className }: { slot: FotoTrio; className?: string }) {
         width={slot.foto.w}
         height={slot.foto.h}
         loading="lazy"
-        className={cn('h-full w-full object-cover grayscale', className)}
+        className={cn('h-full w-full object-cover', slot.pb && 'grayscale', className)}
       />
     )
   /* Vaga sem foto ainda: fica marcada (pendência), com a sugestão do artifact. */
@@ -44,9 +44,9 @@ export function Alcance({ content }: { content: LandingContent }) {
           <Slot slot={dir} className="aspect-[3/4] -translate-y-6 md:-translate-y-10" />
         </Reveal>
 
-        <div className="mx-auto mt-16 max-w-[46rem] text-center md:mt-24">
+        <div className="mx-auto mt-16 max-w-[46rem] text-center md:mt-24 lg:max-w-[62rem]">
           <Reveal>
-            <SectionTitle>
+            <SectionTitle className="lg:max-w-[60rem]">
               <Rich text={ALCANCE.titulo} />
             </SectionTitle>
           </Reveal>
@@ -56,7 +56,7 @@ export function Alcance({ content }: { content: LandingContent }) {
             </blockquote>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-marfim">
+            <p className="mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-balance text-marfim">
               <Rich text={content.alcance.texto} strongClass="text-menta font-semibold" />
             </p>
           </Reveal>

@@ -93,9 +93,12 @@ export const FOOTER = {
 --------------------------------------------------------------------------- */
 
 export const FOTOS = {
-  hero: { src: 'assets/fotos/marcelo-hero.webp', alt: 'Marcelo Toledo', w: 674, h: 900 },
-  xadrez: { src: 'assets/fotos/xadrez.webp', alt: 'Peças de xadrez sobre fundo escuro', w: 900, h: 506 },
-  gelo: { src: 'assets/fotos/marcelo-gelo.webp', alt: 'Marcelo Toledo na banheira de gelo', w: 520, h: 660 },
+  hero: { src: 'assets/fotos/marcelo-hero.webp', alt: 'Marcelo Toledo, com a mão no peito', w: 1283, h: 1600 },
+  /** Já espelhada (peças à esquerda, transparente à direita). */
+  xadrez: { src: 'assets/fotos/xadrez.webp', alt: 'Peças de xadrez', w: 1920, h: 1080 },
+  gelo: { src: 'assets/fotos/marcelo-banheira.webp', alt: 'Marcelo Toledo na banheira de gelo', w: 520, h: 660 },
+  camisa: { src: 'assets/fotos/marcelo-camisa.webp', alt: 'Marcelo Toledo de costas, com a camiseta “Don’t let excuses win”', w: 900, h: 1126 },
+  sacosGelo: { src: 'assets/fotos/marcelo-sacos-gelo.webp', alt: 'Marcelo Toledo carregando sacos de gelo', w: 900, h: 1349 },
 } as const
 
 /* ---------------------------------------------------------------------------
@@ -107,7 +110,12 @@ export type Origem = 'metas' | 'prosperidade' | 'saude'
 type Print = { src: string; alt: string; w: number; h: number }
 /** Foto do trio da seção de alcance. Sem `foto`, a página mostra a vaga
     marcada como pendente, com a sugestão do artifact. */
-export type FotoTrio = { foto?: { src: string; alt: string; w: number; h: number }; sugestao: string }
+export type FotoTrio = {
+  foto?: { src: string; alt: string; w: number; h: number }
+  sugestao: string
+  /** Preto e branco (a do gelo, no centro). */
+  pb?: boolean
+}
 type Stat = { valor: string; texto: string }
 
 export type LandingContent = {
@@ -153,9 +161,9 @@ export const METAS: LandingContent = {
   },
   alcance: {
     trio: [
-      { sugestao: "De costas, com a camiseta “Don't let excuses win. Break them or stay the same.” (a do Ruptura Final)." },
-      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.' },
-      { sugestao: 'Escrevendo ou planejando num caderno, ou carregando os sacos de gelo (a do Ruptura Final).' },
+      { foto: FOTOS.camisa, sugestao: 'De costas, com a camiseta “Don’t let excuses win”.' },
+      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.', pb: true },
+      { foto: FOTOS.sacosGelo, sugestao: 'Carregando os sacos de gelo.' },
     ],
     citacao:
       '“**Meta sem estrutura vira promessa.** E cada janeiro repetido mostra **por que você ainda não é quem quer ser.**”',
@@ -243,9 +251,9 @@ export const PROSPERIDADE: LandingContent = {
   },
   alcance: {
     trio: [
-      { sugestao: 'No palco, em palestra ou evento (G4, por exemplo).' },
-      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.' },
-      { sugestao: 'Trabalhando: escritório, reunião ou mesa de trabalho.' },
+      { foto: FOTOS.camisa, sugestao: 'De costas, com a camiseta “Don’t let excuses win”.' },
+      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.', pb: true },
+      { foto: FOTOS.sacosGelo, sugestao: 'Carregando os sacos de gelo.' },
     ],
     citacao:
       '“**Abundância não é sorte nem segredo.** É o resultado de **quem você é quando ninguém está olhando**, repetido todos os dias.”',
@@ -337,9 +345,9 @@ export const SAUDE: LandingContent = {
   },
   alcance: {
     trio: [
-      { sugestao: 'Treinando ou correndo.' },
-      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.' },
-      { sugestao: 'Carregando os sacos de gelo (a do Ruptura Final).' },
+      { foto: FOTOS.camisa, sugestao: 'De costas, com a camiseta “Don’t let excuses win”.' },
+      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.', pb: true },
+      { foto: FOTOS.sacosGelo, sugestao: 'Carregando os sacos de gelo.' },
     ],
     citacao:
       '“Quando o corpo está em ordem, **sobra energia para todo o resto**: o trabalho, a família e o que você quer construir.”',

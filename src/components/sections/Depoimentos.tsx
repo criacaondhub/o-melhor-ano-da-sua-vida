@@ -18,7 +18,7 @@ export function Depoimentos({ content }: { content: LandingContent }) {
           {depoimentos.itens.map((dep, i) => (
             <Reveal key={dep.nome} delay={i * 0.07} className="h-full">
               <figure className="flex h-full flex-col items-center rounded-[24px] border border-abismo/8 bg-white p-7 text-center md:p-8 lg:items-start lg:text-left">
-                <blockquote className="flex-1 text-[16px] leading-relaxed text-pretty text-abismo">
+                <blockquote className="flex-1 text-[16px] leading-relaxed text-balance text-abismo">
                   <Rich text={dep.texto} strongClass="text-esmeralda font-semibold" />
                 </blockquote>
                 <figcaption className="mt-7 flex items-center gap-3">

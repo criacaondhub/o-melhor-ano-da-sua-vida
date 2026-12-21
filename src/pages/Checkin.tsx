@@ -143,7 +143,7 @@ export function Checkin() {
               <h1 className="mt-3 font-display text-[clamp(2rem,1.5rem+2vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-marfim">
                 {CHECKIN.titulo}
               </h1>
-              <p className="mx-auto mt-3 max-w-[30rem] text-[17px] leading-relaxed text-pretty text-marfim">{CHECKIN.sub}</p>
+              <p className="mx-auto mt-3 max-w-[30rem] text-[17px] leading-relaxed text-balance text-marfim">{CHECKIN.sub}</p>
             </header>
 
             {/* Progresso: uma barra por pergunta, como as linhas do símbolo. */}

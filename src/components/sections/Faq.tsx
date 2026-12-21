@@ -38,7 +38,7 @@ function Item({ q, a }: { q: string; a: string }) {
             transition={{ duration: 0.4, ease: EASE }}
             className="overflow-hidden"
           >
-            <p className="pb-6 text-[17px] leading-relaxed text-pretty text-marfim">
+            <p className="pb-6 text-[17px] leading-relaxed text-balance text-marfim">
               <Rich text={a} strongClass="text-menta font-semibold" />
             </p>
           </motion.div>

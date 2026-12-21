@@ -26,7 +26,7 @@ export function Pilares({ content }: { content: LandingContent }) {
           <SectionTitle>{pilares.titulo}</SectionTitle>
         </Reveal>
         <Reveal delay={0.06}>
-          <p className="mx-auto mt-6 max-w-[38rem] text-center text-[17px] leading-relaxed text-pretty text-marfim md:text-lg">
+          <p className="mx-auto mt-6 max-w-[38rem] text-center text-[17px] leading-relaxed text-balance text-marfim md:text-lg">
             <Rich text={pilares.intro} strongClass="text-menta font-semibold" />
           </p>
         </Reveal>
@@ -48,7 +48,7 @@ export function Pilares({ content }: { content: LandingContent }) {
                     <Icone aria-hidden className="size-7" />
                   </span>
                   <h3 className="mt-4 font-display text-xl font-semibold text-marfim">{item.titulo}</h3>
-                  <p className="mt-2 max-w-[15rem] text-[15px] leading-relaxed text-pretty text-marfim">{item.texto}</p>
+                  <p className="mt-2 max-w-[15rem] text-[15px] leading-relaxed text-balance text-marfim">{item.texto}</p>
                 </Reveal>
               </li>
             )

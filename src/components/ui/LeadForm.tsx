@@ -64,7 +64,7 @@ export function LeadForm({ origem, titulo, className }: Props) {
       noValidate
       className={cn('scroll-mt-28', className)}
     >
-      <p className="mb-4 font-sans text-[15px] leading-snug font-medium text-pretty text-marfim">{titulo}</p>
+      <p className="mb-4 font-sans text-[15px] leading-snug font-medium text-balance text-marfim">{titulo}</p>
 
       <div className="flex flex-col gap-2.5">
         <label className="sr-only" htmlFor={`nome-${origem}`}>
@@ -114,7 +114,7 @@ export function LeadForm({ origem, titulo, className }: Props) {
         {erro?.msg}
       </p>
 
-      <p className="mt-3.5 text-[13px] leading-snug text-pretty text-nevoa">
+      <p className="mt-3.5 text-[13px] leading-snug text-balance text-nevoa">
         <TbLock aria-hidden className="mr-1.5 inline size-4 -translate-y-px align-middle text-menta" />
         {FORM.micro}
       </p>
