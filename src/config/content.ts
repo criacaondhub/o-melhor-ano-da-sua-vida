@@ -105,6 +105,9 @@ export const FOTOS = {
 export type Origem = 'metas' | 'prosperidade' | 'saude'
 
 type Print = { src: string; alt: string; w: number; h: number }
+/** Foto do trio da seção de alcance. Sem `foto`, a página mostra a vaga
+    marcada como pendente, com a sugestão do artifact. */
+export type FotoTrio = { foto?: { src: string; alt: string; w: number; h: number }; sugestao: string }
 type Stat = { valor: string; texto: string }
 
 export type LandingContent = {
@@ -117,7 +120,7 @@ export type LandingContent = {
     sub: string
     formTitulo: string
   }
-  alcance: { citacao: string; texto: string }
+  alcance: { trio: [FotoTrio, FotoTrio, FotoTrio]; citacao: string; texto: string }
   /** Só em prosperidade. */
   padroes?: { titulo: string; itens: string[]; fecho: string }
   numeros: {
@@ -149,6 +152,11 @@ export const METAS: LandingContent = {
     formTitulo: 'Preencha o formulário abaixo e garanta sua vaga gratuita nesta imersão',
   },
   alcance: {
+    trio: [
+      { sugestao: "De costas, com a camiseta “Don't let excuses win. Break them or stay the same.” (a do Ruptura Final)." },
+      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.' },
+      { sugestao: 'Escrevendo ou planejando num caderno, ou carregando os sacos de gelo (a do Ruptura Final).' },
+    ],
     citacao:
       '“**Meta sem estrutura vira promessa.** E cada janeiro repetido mostra **por que você ainda não é quem quer ser.**”',
     texto: 'Nesta imersão, você descobre o que precisa mudar por dentro para que as metas de 2027 **saiam do papel**.',
@@ -234,6 +242,11 @@ export const PROSPERIDADE: LandingContent = {
     formTitulo: 'Preencha o formulário e garanta sua vaga na minha Imersão Online',
   },
   alcance: {
+    trio: [
+      { sugestao: 'No palco, em palestra ou evento (G4, por exemplo).' },
+      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.' },
+      { sugestao: 'Trabalhando: escritório, reunião ou mesa de trabalho.' },
+    ],
     citacao:
       '“**Abundância não é sorte nem segredo.** É o resultado de **quem você é quando ninguém está olhando**, repetido todos os dias.”',
     texto: 'Nesta imersão, você descobre o que precisa mudar por dentro para **destravar a sua prosperidade** em 2027.',
@@ -323,6 +336,11 @@ export const SAUDE: LandingContent = {
     formTitulo: 'Preencha o formulário e garanta sua vaga gratuitamente',
   },
   alcance: {
+    trio: [
+      { sugestao: 'Treinando ou correndo.' },
+      { foto: FOTOS.gelo, sugestao: 'Na banheira de gelo, em preto e branco.' },
+      { sugestao: 'Carregando os sacos de gelo (a do Ruptura Final).' },
+    ],
     citacao:
       '“Quando o corpo está em ordem, **sobra energia para todo o resto**: o trabalho, a família e o que você quer construir.”',
     texto: 'Nesta imersão, você descobre por que o corpo é **o alicerce de tudo o que você quer construir em 2027**.',

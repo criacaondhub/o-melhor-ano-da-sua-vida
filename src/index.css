@@ -139,13 +139,13 @@ body {
 }
 
 /* ── Foto que se dissolve no fundo: some para baixo (mobile) e também para a
-   direita, em direção ao texto (desktop), sem moldura nem retângulo (Agente 2, Imagens). ── */
+   esquerda, em direção ao texto (desktop: foto à direita), sem moldura nem retângulo (Agente 2, Imagens). ── */
 @utility photo-fade {
   mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
   @media (width >= 64rem) {
     mask-image:
       linear-gradient(to bottom, #000 60%, transparent 97%),
-      linear-gradient(to left, transparent 0%, #000 30%);
+      linear-gradient(to right, transparent 0%, #000 32%);
     mask-composite: intersect;
   }
 }

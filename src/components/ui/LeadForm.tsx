@@ -22,7 +22,7 @@ type Props = {
 }
 
 const campo =
-  'h-14 w-full min-w-0 rounded-full border border-marfim/15 bg-abismo/60 px-6 text-base text-marfim placeholder:text-marfim/50 ' +
+  'h-[52px] w-full min-w-0 rounded-full border border-marfim/20 bg-abismo/70 px-6 text-base text-marfim placeholder:text-nevoa/70 ' +
   'transition-colors duration-200 hover:border-marfim/30 focus:border-menta focus:outline-none aria-invalid:border-dourado'
 
 export function LeadForm({ origem, titulo, className }: Props) {
@@ -62,11 +62,11 @@ export function LeadForm({ origem, titulo, className }: Props) {
       id="inscricao"
       onSubmit={enviar}
       noValidate
-      className={cn('scroll-mt-6 rounded-[28px] border border-marfim/10 bg-floresta/70 p-5 sm:p-7 lg:p-6', className)}
+      className={cn('scroll-mt-28', className)}
     >
-      <p className="mb-4 font-sans text-[15px] leading-snug font-medium text-marfim/90 text-pretty">{titulo}</p>
+      <p className="mb-4 font-sans text-[15px] leading-snug font-medium text-pretty text-marfim">{titulo}</p>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2.5">
         <label className="sr-only" htmlFor={`nome-${origem}`}>
           {FORM.nomePlaceholder}
         </label>
@@ -105,7 +105,7 @@ export function LeadForm({ origem, titulo, className }: Props) {
           />
         </div>
 
-        <CtaButton type="submit" disabled={enviando} className="mt-1 sm:w-full">
+        <CtaButton type="submit" disabled={enviando} className="mt-1 min-h-[52px] py-3 sm:w-full">
           {enviando ? FORM.enviando : FORM.botao}
         </CtaButton>
       </div>
@@ -114,8 +114,8 @@ export function LeadForm({ origem, titulo, className }: Props) {
         {erro?.msg}
       </p>
 
-      <p className="mt-4 flex items-start gap-2 text-[13px] leading-snug text-marfim/60">
-        <TbLock aria-hidden className="mt-px size-4 shrink-0 text-menta/80" />
+      <p className="mt-3.5 text-[13px] leading-snug text-pretty text-nevoa">
+        <TbLock aria-hidden className="mr-1.5 inline size-4 -translate-y-px align-middle text-menta" />
         {FORM.micro}
       </p>
     </form>
