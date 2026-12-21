@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { TbLock } from 'react-icons/tb'
 import { CONFIG, FORM, type Origem } from '@/config/content'
 import { CtaButton } from '@/components/ui/CtaButton'
-import { lerUtms } from '@/lib/utm'
+import { CamposUtm, lerUtms, utmsDoForm } from '@/lib/utm'
 import { gravarSessao, lerSessao, novoId } from '@/lib/sessao'
 import { cn } from '@/lib/utils'
 
@@ -30,6 +30,8 @@ export function LeadForm({ origem, titulo, className }: Props) {
   const [whatsapp, setWhatsapp] = useState('')
   const [erro, setErro] = useState<{ campo?: 'nome' | 'whatsapp'; msg: string } | null>(null)
   const [enviando, setEnviando] = useState(false)
+  /* UTMs da visita, levados nos campos ocultos do formulário. */
+  const [utms] = useState(lerUtms)
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
@@ -42,15 +44,19 @@ export function LeadForm({ origem, titulo, className }: Props) {
     setEnviando(true)
     const sessao = lerSessao()
     const id = sessao?.id ?? novoId()
+    const ocultos = utmsDoForm(e.currentTarget as HTMLFormElement)
     try {
       const res = await fetch(CONFIG.API_INSCRICAO, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sessao: id, nome: nomeLimpo, whatsapp, origem, ...lerUtms() }),
+        body: JSON.stringify({ sessao: id, nome: nomeLimpo, whatsapp, origem, ...ocultos }),
       })
       if (!res.ok) throw new Error(String(res.status))
       gravarSessao({ id, origem, nome: nomeLimpo })
-      window.location.href = `${CONFIG.OBRIGADO_URL}?origem=${origem}`
+      /* O check-in recebe a página de origem e os UTMs pela URL e os
+         pré-preenche nos campos ocultos dele. */
+      const q = new URLSearchParams({ origem, ...ocultos })
+      window.location.href = `${CONFIG.OBRIGADO_URL}?${q}`
     } catch {
       setErro({ msg: FORM.erros.envio })
       setEnviando(false)
@@ -64,6 +70,9 @@ export function LeadForm({ origem, titulo, className }: Props) {
       noValidate
       className={cn('scroll-mt-28', className)}
     >
+      <input type="hidden" name="origem" value={origem} />
+      <CamposUtm utms={utms} />
+
       <p className="mb-4 font-sans text-[15px] leading-snug font-medium text-balance text-marfim">{titulo}</p>
 
       <div className="flex flex-col gap-2.5">

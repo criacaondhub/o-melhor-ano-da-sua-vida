@@ -28,11 +28,11 @@ type Linha = {
   checkin_etapa: number
   checkin_concluido_em: string | null
   utm_source: string | null
+  utm_medium: string | null
   utm_campaign: string | null
 }
 type Filtros = { origem: string; de: string; ate: string; utm_source: string; utm_campaign: string }
 
-const ROTULO: Record<string, string> = { metas: 'Metas', prosperidade: 'Prosperidade', saude: 'Saúde' }
 const DATA = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' })
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : '–')
 const query = (f: Filtros) => new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString()
@@ -186,9 +186,9 @@ function Dashboard({ onSair }: { onSair: () => void }) {
             Página
             <select value={filtros.origem} onChange={set('origem')} className={campo}>
               <option value="">Todas</option>
-              <option value="metas">Metas</option>
-              <option value="prosperidade">Prosperidade</option>
-              <option value="saude">Saúde</option>
+              <option value="metas">/metas</option>
+              <option value="prosperidade">/prosperidade</option>
+              <option value="saude">/saude</option>
             </select>
           </label>
           <label className="flex flex-col gap-1 text-[12px] font-semibold">
@@ -260,7 +260,9 @@ function Dashboard({ onSair }: { onSair: () => void }) {
                 <tbody>
                   {dados.porOrigem.map((o) => (
                     <tr key={o.origem} className="border-t border-abismo/8">
-                      <td className="py-2.5 font-semibold">{o.rotulo}</td>
+                      <td className="py-2.5">
+                        <span className="font-semibold">/{o.origem}</span>
+                      </td>
                       <td className="py-2.5 text-right tabular-nums">{o.inscritos}</td>
                       <td className="py-2.5 text-right tabular-nums">{o.concluiram}</td>
                       <td className="py-2.5 text-right tabular-nums">{pct(o.concluiram, o.inscritos)}</td>
@@ -297,11 +299,11 @@ function Dashboard({ onSair }: { onSair: () => void }) {
 
         <Cartao titulo={`Pessoas (${total}${total > linhas.length ? `, mostrando ${linhas.length}` : ''})`}>
           <div className="-mx-5 overflow-x-auto md:-mx-6">
-            <table className="w-full min-w-[760px] text-sm">
+            <table className="w-full min-w-[1040px] text-sm">
               <thead>
                 <tr className="text-left text-[12px] text-esmeralda">
-                  {['Data', 'Página', 'Nome', 'WhatsApp', 'Check-in', 'UTM source', ''].map((h) => (
-                    <th key={h} className="px-5 pb-2 font-semibold md:px-6">
+                  {['Data', 'Página', 'Nome', 'WhatsApp', 'Check-in', 'UTM source', 'UTM medium', 'UTM campaign', ''].map((h) => (
+                    <th key={h} className="px-5 pb-2 font-semibold whitespace-nowrap md:px-6">
                       {h}
                     </th>
                   ))}
@@ -312,8 +314,8 @@ function Dashboard({ onSair }: { onSair: () => void }) {
                   <Fragment key={l.id}>
                     <tr className="border-t border-abismo/8">
                       <td className="px-5 py-2.5 whitespace-nowrap tabular-nums md:px-6">{DATA.format(new Date(l.criado_em))}</td>
-                      <td className="px-5 py-2.5 md:px-6">{ROTULO[l.origem] ?? l.origem}</td>
-                      <td className="px-5 py-2.5 font-semibold md:px-6">{l.nome ?? <span className="font-normal">(sem inscrição)</span>}</td>
+                      <td className="px-5 py-2.5 font-semibold md:px-6">/{l.origem}</td>
+                      <td className="px-5 py-2.5 font-semibold whitespace-nowrap md:px-6">{l.nome ?? <span className="font-normal">(sem inscrição)</span>}</td>
                       <td className="px-5 py-2.5 whitespace-nowrap tabular-nums md:px-6">{l.whatsapp ?? '–'}</td>
                       <td className="px-5 py-2.5 md:px-6">
                         {l.checkin_concluido_em ? (
@@ -323,6 +325,10 @@ function Dashboard({ onSair }: { onSair: () => void }) {
                         )}
                       </td>
                       <td className="px-5 py-2.5 md:px-6">{l.utm_source ?? '–'}</td>
+                      <td className="px-5 py-2.5 md:px-6">{l.utm_medium ?? '–'}</td>
+                      <td className="max-w-[14rem] truncate px-5 py-2.5 md:px-6" title={l.utm_campaign ?? undefined}>
+                        {l.utm_campaign ?? '–'}
+                      </td>
                       <td className="px-5 py-2.5 text-right md:px-6">
                         {Object.keys(l.respostas).length > 0 && (
                           <button
@@ -337,7 +343,7 @@ function Dashboard({ onSair }: { onSair: () => void }) {
                     </tr>
                     {aberta === l.id && (
                       <tr className="bg-[#f7f8f5]">
-                        <td colSpan={7} className="px-5 py-4 md:px-6">
+                        <td colSpan={9} className="px-5 py-4 md:px-6">
                           <dl className="grid gap-x-8 gap-y-2 text-[13px] md:grid-cols-2">
                             {(dados?.funil ?? []).map((p) =>
                               l.respostas[p.id] ? (
@@ -355,7 +361,7 @@ function Dashboard({ onSair }: { onSair: () => void }) {
                 ))}
                 {!linhas.length && (
                   <tr>
-                    <td colSpan={7} className="px-5 py-8 text-center md:px-6">
+                    <td colSpan={9} className="px-5 py-8 text-center md:px-6">
                       Nenhuma inscrição com esses filtros.
                     </td>
                   </tr>

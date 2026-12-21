@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { TbArrowLeft, TbBrandWhatsapp, TbChevronDown, TbCircleCheck, TbLock } from 'react-icons/tb'
 import { CHECKIN, CONFIG, LANDINGS, type Origem, type Pergunta } from '@/config/content'
 import { CtaButton } from '@/components/ui/CtaButton'
-import { lerUtms } from '@/lib/utm'
+import { CamposUtm, lerUtms, utmsDoForm } from '@/lib/utm'
 import { gravarSessao, lerSessao, novoId } from '@/lib/sessao'
 import { asset, cn, EASE } from '@/lib/utils'
 
@@ -37,6 +37,10 @@ export function Checkin() {
     gravarSessao(s)
     return s
   }, [])
+  /* Página de origem e UTMs chegam pela URL (a LP repassa) e ficam nos campos
+     ocultos do formulário; cada resposta é enviada com eles. */
+  const [utms] = useState(lerUtms)
+  const formRef = useRef<HTMLFormElement>(null)
 
   const [respostas, setRespostas] = useState<Respostas>(lerRespostas)
   /* Continua de onde parou: a primeira pergunta ainda sem resposta. */
@@ -47,7 +51,6 @@ export function Checkin() {
   })
   const [direcao, setDirecao] = useState(1)
   const concluido = indice >= PERGUNTAS.length
-  const avancarTimer = useRef<number | null>(null)
 
   useEffect(() => {
     try {
@@ -64,29 +67,27 @@ export function Checkin() {
     return () => window.clearTimeout(t)
   }, [concluido])
 
-  useEffect(() => () => {
-    if (avancarTimer.current) window.clearTimeout(avancarTimer.current)
-  }, [])
-
   const pergunta = PERGUNTAS[Math.min(indice, PERGUNTAS.length - 1)]
   const valor = respostas[pergunta.id] ?? ''
   const valido = pergunta.tipo === 'texto' ? valor.trim().length >= pergunta.minimo : Boolean(valor)
   const progresso = Math.round((Math.min(indice, PERGUNTAS.length) / PERGUNTAS.length) * 100)
 
-  /* Cada resposta vai para o banco assim que é confirmada (quem abandona no
-     meio fica com o que respondeu). keepalive: não se perde se a pessoa sair. */
+  /* Cada resposta vai para o banco ao clicar em Continuar, antes da próxima
+     pergunta (quem abandona no meio fica com o que respondeu). keepalive:
+     não se perde se a pessoa fechar a aba logo em seguida. */
   function salvar(p: Pergunta, resposta: string) {
+    const ocultos = formRef.current ? utmsDoForm(formRef.current) : utms
     void fetch(CONFIG.API_CHECKIN, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       keepalive: true,
-      body: JSON.stringify({ sessao: sessao.id, origem: sessao.origem, pergunta: p.id, resposta, ...lerUtms() }),
+      body: JSON.stringify({ sessao: sessao.id, origem: sessao.origem, pergunta: p.id, resposta, ...ocultos }),
     }).catch(() => {})
   }
 
-  function avancar(resposta = valor) {
-    const limpa = resposta.trim()
-    if (pergunta.tipo === 'texto' ? limpa.length < pergunta.minimo : !limpa) return
+  function avancar() {
+    const limpa = valor.trim()
+    if (!valido) return
     salvar(pergunta, limpa)
     setDirecao(1)
     setIndice((i) => i + 1)
@@ -94,13 +95,9 @@ export function Checkin() {
 
   function escolher(opcao: string) {
     setRespostas((r) => ({ ...r, [pergunta.id]: opcao }))
-    /* Tocar na opção já avança, com uma pausa curta para ver a marcação. */
-    if (avancarTimer.current) window.clearTimeout(avancarTimer.current)
-    avancarTimer.current = window.setTimeout(() => avancar(opcao), 280)
   }
 
   function voltar() {
-    if (avancarTimer.current) window.clearTimeout(avancarTimer.current)
     setDirecao(-1)
     setIndice((i) => Math.max(0, i - 1))
   }
@@ -114,41 +111,53 @@ export function Checkin() {
         transition: { duration: 0.35, ease: EASE },
       }
 
+  /* Tudo cabe numa tela, sem rolagem: as distâncias acompanham a altura da
+     tela (svh) e, em telas baixas, o subtítulo e o aviso somem. */
+  const baixa = '[@media(max-height:720px)]:hidden'
+  const muitoBaixa = '[@media(max-height:680px)]:hidden'
+
   return (
-    <main className="grain relative min-h-svh overflow-hidden bg-abismo">
+    <main className="grain relative min-h-svh overflow-x-hidden bg-abismo">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-abismo)_0%,var(--color-floresta)_70%,var(--color-esmeralda)_100%)]"
       />
-      <img
-        aria-hidden
-        alt=""
-        src={asset('assets/pattern/faixa-linhas_1920x600_menta.svg')}
-        className="absolute inset-x-0 bottom-0 -z-10 h-[24%] w-full object-cover object-bottom opacity-[0.15]"
-      />
 
-      <div className="mx-auto flex min-h-svh w-full max-w-[40rem] flex-col px-6 pt-8 pb-12 md:pt-12">
+      <form
+        ref={formRef}
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault()
+          avancar()
+        }}
+        className="mx-auto flex min-h-svh w-full max-w-[36rem] flex-col px-5 pt-[max(1.25rem,3.5svh)] pb-[max(1rem,3svh)]"
+      >
+        {/* Campos ocultos: sessão, página de origem (slug) e UTMs, vindos da LP. */}
+        <input type="hidden" name="sessao" value={sessao.id} />
+        <input type="hidden" name="origem" value={sessao.origem} />
+        <CamposUtm utms={utms} />
+
         <img
           src={asset('assets/logo/logo-horizontal_negativa.svg')}
           alt="O Melhor Ano da Sua Vida"
           width={1007}
           height={241}
-          className="mx-auto w-[150px] md:w-[170px]"
+          className="mx-auto w-[124px] md:w-[150px]"
         />
 
         {!concluido ? (
           <>
-            <header className="mt-10 text-center md:mt-14">
-              <p className="font-sans text-[12px] font-semibold tracking-[0.2em] text-menta uppercase">{CHECKIN.label}</p>
-              <h1 className="mt-3 font-display text-[clamp(2rem,1.5rem+2vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-marfim">
+            <header className="mt-[3.5svh] text-center">
+              <p className={cn('font-sans text-[11px] font-semibold tracking-[0.2em] text-menta uppercase md:text-[12px]', muitoBaixa)}>{CHECKIN.label}</p>
+              <h1 className="mt-2 font-display text-[clamp(1.65rem,1.3rem+1.6vw,2.4rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-marfim">
                 {CHECKIN.titulo}
               </h1>
-              <p className="mx-auto mt-3 max-w-[30rem] text-[17px] leading-relaxed text-balance text-marfim">{CHECKIN.sub}</p>
+              <p className={cn('mx-auto mt-2 max-w-[28rem] text-[15px] leading-snug text-marfim md:text-base', baixa)}>{CHECKIN.sub}</p>
             </header>
 
             {/* Progresso: uma barra por pergunta, como as linhas do símbolo. */}
-            <div className="mt-10">
-              <div className="mb-3 flex items-center justify-between text-[13px] font-semibold text-nevoa">
+            <div className="mt-[3.5svh] [@media(max-height:680px)]:mt-[2.5svh]">
+              <div className="mb-2 flex items-center justify-between text-[12px] font-semibold text-nevoa md:text-[13px]">
                 <span>
                   Pergunta {indice + 1} de {PERGUNTAS.length}
                 </span>
@@ -167,19 +176,19 @@ export function Checkin() {
               </div>
             </div>
 
-            <div className="relative mt-8">
+            <div className="relative mt-[3svh] flex-1 [@media(max-height:680px)]:mt-[2.5svh]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.section key={pergunta.id} aria-labelledby={`q-${pergunta.id}`} {...slide}>
                   <h2
                     id={`q-${pergunta.id}`}
-                    className="text-center font-display text-[clamp(1.35rem,1.15rem+0.9vw,1.75rem)] leading-snug font-semibold text-balance text-marfim"
+                    className="text-center font-display text-[clamp(1.2rem,1.05rem+0.7vw,1.55rem)] leading-snug font-semibold text-balance text-marfim"
                   >
                     {pergunta.q}
                   </h2>
 
-                  <div className="mt-7">
+                  <div className="mt-[2.5svh]">
                     {pergunta.tipo === 'opcao' && (
-                      <div role="radiogroup" aria-labelledby={`q-${pergunta.id}`} className="flex flex-col gap-2.5">
+                      <div role="radiogroup" aria-labelledby={`q-${pergunta.id}`} className="flex flex-col gap-2 [@media(max-height:680px)]:gap-1.5">
                         {pergunta.opcoes.map((opcao) => {
                           const marcada = valor === opcao
                           return (
@@ -190,7 +199,7 @@ export function Checkin() {
                               aria-checked={marcada}
                               onClick={() => escolher(opcao)}
                               className={cn(
-                                'flex min-h-[52px] w-full items-center justify-between gap-4 rounded-2xl border px-5 py-3 text-left text-[16px] leading-snug font-medium transition-colors duration-200',
+                                'flex min-h-[clamp(38px,5.6svh,50px)] w-full items-center justify-between gap-4 rounded-xl border px-4 py-2 text-left text-balance text-[15px] leading-snug font-medium transition-colors duration-200 md:px-5 md:text-base',
                                 marcada
                                   ? 'border-menta bg-menta text-abismo'
                                   : 'border-marfim/18 bg-abismo/55 text-marfim hover:border-menta/60',
@@ -215,9 +224,9 @@ export function Checkin() {
                         <select
                           id="estado"
                           value={valor}
-                          onChange={(e) => setRespostas((r) => ({ ...r, [pergunta.id]: e.target.value }))}
+                          onChange={(e) => escolher(e.target.value)}
                           className={cn(
-                            'h-[56px] w-full appearance-none rounded-2xl border border-marfim/18 bg-abismo/55 px-5 pr-12 text-[16px] font-medium focus:border-menta focus:outline-none',
+                            'h-[52px] w-full appearance-none rounded-xl border border-marfim/18 bg-abismo/55 px-4 pr-12 text-base font-medium focus:border-menta focus:outline-none md:px-5',
                             valor ? 'text-marfim' : 'text-nevoa',
                           )}
                         >
@@ -243,8 +252,8 @@ export function Checkin() {
                           maxLength={500}
                           value={valor}
                           placeholder={pergunta.placeholder}
-                          onChange={(e) => setRespostas((r) => ({ ...r, [pergunta.id]: e.target.value }))}
-                          className="w-full resize-none rounded-2xl border border-marfim/18 bg-abismo/55 px-5 py-4 text-[16px] leading-relaxed text-marfim placeholder:text-nevoa/70 focus:border-menta focus:outline-none"
+                          onChange={(e) => escolher(e.target.value)}
+                          className="w-full resize-none rounded-xl border border-marfim/18 bg-abismo/55 px-4 py-3 text-base leading-relaxed text-marfim placeholder:text-nevoa/70 focus:border-menta focus:outline-none md:px-5"
                         />
                       </>
                     )}
@@ -253,21 +262,23 @@ export function Checkin() {
               </AnimatePresence>
             </div>
 
-            <div className="mt-8 flex flex-col items-center gap-4">
-              <CtaButton onClick={() => avancar()} disabled={!valido} className="disabled:cursor-not-allowed disabled:opacity-40 sm:w-full">
-                {indice === PERGUNTAS.length - 1 ? CHECKIN.concluir : CHECKIN.continuar}
-              </CtaButton>
-              {indice > 0 && (
-                <button
-                  type="button"
-                  onClick={voltar}
-                  className="inline-flex min-h-11 items-center gap-2 px-3 text-[15px] font-medium text-nevoa transition-colors hover:text-menta"
-                >
-                  <TbArrowLeft aria-hidden className="size-4" />
-                  {CHECKIN.voltar}
-                </button>
-              )}
-              <p className="flex items-center gap-2 text-[13px] text-nevoa">
+            <div className="mt-[3svh]">
+              <div className="flex items-center gap-3">
+                {indice > 0 && (
+                  <button
+                    type="button"
+                    onClick={voltar}
+                    aria-label={CHECKIN.voltar}
+                    className="grid size-[52px] shrink-0 place-items-center rounded-full border border-marfim/20 text-marfim transition-colors hover:border-menta hover:text-menta"
+                  >
+                    <TbArrowLeft aria-hidden className="size-5" />
+                  </button>
+                )}
+                <CtaButton type="submit" disabled={!valido} className="min-h-[52px] flex-1 py-3 disabled:cursor-not-allowed disabled:opacity-40 sm:w-full">
+                  {indice === PERGUNTAS.length - 1 ? CHECKIN.concluir : CHECKIN.continuar}
+                </CtaButton>
+              </div>
+              <p className={cn('mt-3 flex items-center justify-center gap-2 text-[12px] text-nevoa md:text-[13px]', baixa)}>
                 <TbLock aria-hidden className="size-4 text-menta" />
                 {CHECKIN.micro}
               </p>
@@ -275,7 +286,7 @@ export function Checkin() {
           </>
         ) : (
           <motion.section
-            className="my-auto pt-12 text-center"
+            className="my-auto text-center"
             {...(reduce ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: EASE } })}
           >
             <div className="grid grid-cols-10 gap-1.5" aria-hidden>
@@ -303,7 +314,7 @@ export function Checkin() {
             </p>
           </motion.section>
         )}
-      </div>
+      </form>
     </main>
   )
 }
