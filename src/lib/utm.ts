@@ -38,8 +38,3 @@ export function utmsDoForm(form: HTMLFormElement): Utms {
   }
   return out
 }
-
-/** Campos ocultos com os UTMs (vazios quando não há). */
-export function CamposUtm({ utms }: { utms: Utms }) {
-  return UTM_KEYS.map((key) => <input key={key} type="hidden" name={key} value={utms[key] ?? ''} />)
-}

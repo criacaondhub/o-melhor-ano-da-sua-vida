@@ -1,0 +1,24 @@
+# robots.txt — O Melhor Ano da Sua Vida
+#
+# Em produção estas páginas moram no domínio do site principal, então quem
+# responde em https://territoriodaforja.com.br/robots.txt é o robots.txt do
+# repositório territoriodaforja (public/robots.txt). As regras abaixo já
+# estão lá (conferido em 21/12/2026); este arquivo registra o que estas
+# páginas exigem dele.
+
+User-agent: *
+Allow: /
+
+# Bloquear rotas com dados pessoais (LGPD)
+# /obrigado cobre também /obrigado/painel (painel interno com login)
+Disallow: /obrigado
+Disallow: /confirmacao
+Disallow: /*?nome=*
+Disallow: /*?email=*
+Disallow: /*?telefone=*
+Disallow: /*?mensagem=*
+Disallow: /*utm_*
+
+# Páginas indexáveis deste projeto: /metas, /prosperidade, /saude
+
+Sitemap: https://territoriodaforja.com.br/sitemap.xml

@@ -1,5 +1,30 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@300&display=swap");
 @import "tailwindcss";
+
+/* Fontes servidas pelo próprio site (subconjunto latin, cobre o português),
+   pré-carregadas no <head>. "optional": se não chegarem a tempo do primeiro
+   desenho, a visita usa a de reserva e nada pula (sem CLS). */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/unbounded-300-latin.woff2") format("woff2");
+}
+
 @source "./**/*.{ts,tsx}";
 
 @theme {

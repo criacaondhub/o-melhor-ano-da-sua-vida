@@ -14,3 +14,8 @@ export function asset(path: string) {
 
 /** Curva única das animações da página (expo-out). */
 export const EASE = [0.16, 1, 0.3, 1] as const
+
+/** srcset com a versão menor (quando há) e a original. */
+export function srcSet(foto: { src: string; w: number; menor?: { src: string; w: number } }) {
+  return foto.menor ? `${asset(foto.menor.src)} ${foto.menor.w}w, ${asset(foto.src)} ${foto.w}w` : undefined
+}

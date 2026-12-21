@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
-const page = (name: string) => path.resolve(__dirname, `${name}.html`)
+const page = (name: string) => path.resolve(import.meta.dirname, `${name}.html`)
 
 /* As páginas vivem em territoriodaforja.com.br (/metas, /prosperidade, /saude,
    /obrigado e /obrigado/painel), servidas por um container próprio. Os
@@ -14,7 +14,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   // Em produção o Traefik manda /api para a API do site principal; no dev,

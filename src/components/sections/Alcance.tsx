@@ -3,13 +3,15 @@ import { ALCANCE, type FotoTrio, type LandingContent } from '@/config/content'
 import { Reveal } from '@/components/ui/Reveal'
 import { Rich } from '@/components/ui/Rich'
 import { SectionTitle } from '@/components/ui/SectionTitle'
-import { asset, cn } from '@/lib/utils'
+import { asset, cn, srcSet } from '@/lib/utils'
 
 function Slot({ slot, className }: { slot: FotoTrio; className?: string }) {
   if (slot.foto)
     return (
       <img
         src={asset(slot.foto.src)}
+        srcSet={srcSet(slot.foto)}
+        sizes="(min-width: 1024px) 300px, 30vw"
         alt={slot.foto.alt}
         width={slot.foto.w}
         height={slot.foto.h}

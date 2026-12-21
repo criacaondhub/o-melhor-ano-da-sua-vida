@@ -3,7 +3,7 @@ import { TbBroadcast, TbCalendarEvent } from 'react-icons/tb'
 import { EVENTO, FOTOS, type LandingContent } from '@/config/content'
 import { LeadForm } from '@/components/ui/LeadForm'
 import { Rich } from '@/components/ui/Rich'
-import { asset, cn, EASE } from '@/lib/utils'
+import { asset, cn, EASE, srcSet } from '@/lib/utils'
 
 type Props = { content: LandingContent }
 
@@ -77,9 +77,11 @@ export function Hero({ content }: Props) {
         {/* Foto: no mobile entre o logo e o título; no desktop na metade
             direita, encostada no texto. A foto é recortada (fundo
             transparente), então não há retângulo nem moldura. */}
-        <div className="relative -mx-6 -mt-2 h-[min(52svh,460px)] md:-mx-10 lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:mx-0 lg:mt-0 lg:h-auto lg:w-[50%]">
+        <div className="relative -mx-6 -mt-2 h-[min(52svh,460px)] md:-mx-10 lg:absolute lg:top-0 lg:right-0 lg:left-auto lg:mx-0 lg:mt-0 lg:h-svh lg:w-[50%]">
           <motion.img
             src={asset(FOTOS.hero.src)}
+            srcSet={srcSet(FOTOS.hero)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             alt={FOTOS.hero.alt}
             width={FOTOS.hero.w}
             height={FOTOS.hero.h}

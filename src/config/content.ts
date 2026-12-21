@@ -87,12 +87,30 @@ export const FOOTER = {
 --------------------------------------------------------------------------- */
 
 export const FOTOS = {
-  hero: { src: 'assets/fotos/marcelo-hero.webp', alt: 'Marcelo Toledo, com a mão no peito', w: 1283, h: 1600 },
+  hero: {
+    src: 'assets/fotos/marcelo-hero.webp',
+    alt: 'Marcelo Toledo, com a mão no peito',
+    w: 1283,
+    h: 1600,
+    menor: { src: 'assets/fotos/marcelo-hero-720.webp', w: 720 },
+  },
   /** Já espelhada (peças à esquerda, transparente à direita). */
   xadrez: { src: 'assets/fotos/xadrez.webp', alt: 'Peças de xadrez', w: 1920, h: 1080 },
   gelo: { src: 'assets/fotos/marcelo-banheira.webp', alt: 'Marcelo Toledo na banheira de gelo', w: 520, h: 660 },
-  camisa: { src: 'assets/fotos/marcelo-camisa.webp', alt: 'Marcelo Toledo de costas, com a camiseta “Don’t let excuses win”', w: 900, h: 1126 },
-  sacosGelo: { src: 'assets/fotos/marcelo-sacos-gelo.webp', alt: 'Marcelo Toledo carregando sacos de gelo', w: 900, h: 1349 },
+  camisa: {
+    src: 'assets/fotos/marcelo-camisa.webp',
+    alt: 'Marcelo Toledo de costas, com a camiseta “Don’t let excuses win”',
+    w: 900,
+    h: 1126,
+    menor: { src: 'assets/fotos/marcelo-camisa-480.webp', w: 480 },
+  },
+  sacosGelo: {
+    src: 'assets/fotos/marcelo-sacos-gelo.webp',
+    alt: 'Marcelo Toledo carregando sacos de gelo',
+    w: 900,
+    h: 1349,
+    menor: { src: 'assets/fotos/marcelo-sacos-gelo-480.webp', w: 480 },
+  },
 } as const
 
 /* ---------------------------------------------------------------------------
@@ -104,8 +122,11 @@ export type Origem = 'metas' | 'prosperidade' | 'saude'
 type Print = { src: string; alt: string; w: number; h: number }
 /** Foto do trio da seção de alcance. Sem `foto`, a página mostra a vaga
     marcada como pendente, com a sugestão do artifact. */
+/** `menor`: versão reduzida para telas comuns (srcset), com a largura dela. */
+export type Foto = { src: string; alt: string; w: number; h: number; menor?: { src: string; w: number } }
+
 export type FotoTrio = {
-  foto?: { src: string; alt: string; w: number; h: number }
+  foto?: Foto
   sugestao: string
   /** Preto e branco (a do gelo, no centro). */
   pb?: boolean
